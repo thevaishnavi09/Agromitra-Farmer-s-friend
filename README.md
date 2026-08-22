@@ -33,37 +33,13 @@
 | **AI / ML** | TensorFlow & TensorFlow Hub | Pretrained plant classifier (no expensive model training needed) |
 | **Translation** | `googletrans==4.0.0-rc1` | Real-time multi-lingual advisory translation |
 
----
+. Step-by-Step Installation & Setup Guide
 
-## 📂 3. Project Directory Structure
-
-```text
-Agromitra/
-├── app.py                  # Main Flask application and REST API endpoints
-├── requirements.txt        # Python library dependencies
-├── database.sql            # MySQL schema (posts & comments tables + seed data)
-├── README.md               # Complete setup, execution, and viva interview guide
-├── static/
-│   ├── css/
-│   │   └── style.css       # Clean agricultural green theme & responsive layout
-│   ├── js/
-│   │   └── script.js       # Asynchronous fetch() client logic and DOM rendering
-│   └── uploads/            # Server storage directory for uploaded crop images
-└── templates/
-    ├── index.html          # Leaf disease detection & diagnosis user interface
-    └── forum.html          # Community discussion forum & post creation UI
-```
-
----
-
-## 🚀 4. Step-by-Step Installation & Setup Guide
-
-### Step 1: Clone or Extract the Project
+Step 1: Clone or Extract the Project
 ```bash
 cd Agromitra
 ```
-
-### Step 2: Create a Python Virtual Environment (Recommended)
+ Step 2: Create a Python Virtual Environment (Recommended)
 ```bash
 # Windows
 python -m venv venv
@@ -120,22 +96,6 @@ Open your browser and navigate to: **`http://localhost:5000`**
 | `/api/posts` | `GET` | — | Returns JSON array of all forum posts and nested comments |
 | `/api/posts` | `POST` | `multipart/form-data` (`farmer_name`, `caption`, `image`) | Publishes a new discussion query |
 | `/api/posts/<id>/comment` | `POST` | `application/json` (`user_name`, `comment_text`) | Appends a comment/reply to a specific post |
-
----
-
-## 🎯 6. Final Year Viva & Interview Questions Guide
-
-### Q1: Why did you use a Pretrained TensorFlow Hub model instead of training from scratch?
-**Answer**: Agricultural leaf disease datasets (like PlantVillage) require thousands of annotated samples per disease class and hours of GPU compute. By utilizing TensorFlow Hub pretrained plant vision features (`aiy/vision/classifier/plants_V1/1`), we achieve high transfer-learning inference accuracy without needing local GPU training infrastructure.
-
-### Q2: Why use Pure Vanilla JavaScript instead of React for this project?
-**Answer**: Vanilla JavaScript paired with the standard `fetch()` API keeps the web client ultra-lightweight, fast-loading on low-bandwidth rural 3G/4G connections, and removes heavy node_modules build bundle overhead while maintaining dynamic Single Page Application (SPA) interactivity.
-
-### Q3: How is MySQL data protected and organized?
-**Answer**: We implement a normalized relational schema with two tables: `posts` and `comments`. The `comments` table uses a Foreign Key constraint `FOREIGN KEY (post_id) REFERENCES posts(id) ON DELETE CASCADE`, ensuring referential integrity when posts are managed. All SQL insertions use parameterized queries (`%s`) to prevent SQL Injection attacks.
-
-### Q4: How does multi-language translation improve farmer adoption?
-**Answer**: Over 70% of Indian farmers are more comfortable receiving agronomic advisories in regional languages (Hindi, Marathi). The translation module asynchronously updates medical/chemical dosage terms without reloading the webpage, delivering immediate localized understanding.
 
 ---
 
