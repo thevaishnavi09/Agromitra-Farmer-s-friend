@@ -1,0 +1,10 @@
+# Agromitra - Smart Agricultural Web Application for Farmers
+Flask==2.3.3
+Werkzeug==2.3.7
+mysql-connector-python==8.1.0
+tensorflow==2.15.0
+tensorflow-hub==0.16.1
+googletrans==4.0.0-rc1
+Pillow==10.0.1
+numpy==1.24.3
+requests==2.31.0

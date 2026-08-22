@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agromitra - Smart Agricultural Web Application for Farmers</title>
+    <meta name="description" content="AI Powered Leaf Disease Detection, Agronomic Prevention Guides & Multi-Language Support for Farmers">
+    
+    <!-- Font Awesome 6 for Agricultural & UI Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <!-- Custom Pure CSS3 Stylesheet -->
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+
+    <!-- Top Navigation Bar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="/" class="brand-logo">
+                <div class="brand-icon">
+                    <i class="fa-solid fa-leaf"></i>
+                </div>
+                <div class="brand-text">
+                    <h1>Agromitra</h1>
+                    <p>Smart Agriculture for Farmers</p>
+                </div>
+            </a>
+
+            <div class="nav-links">
+                <a href="/" class="nav-item active">
+                    <i class="fa-solid fa-microscope"></i> Disease Detection
+                </a>
+                <a href="/forum" class="nav-item">
+                    <i class="fa-solid fa-users"></i> Community Forum
+                </a>
+                
+                <!-- Multi-Language Translation Dropdown -->
+                <div class="lang-selector-wrap">
+                    <i class="fa-solid fa-language"></i>
+                    <select id="langSelect" class="lang-select" aria-label="Select Language">
+                        <option value="en">English</option>
+                        <option value="hi">हिन्दी (Hindi)</option>
+                        <option value="mr">मराठी (Marathi)</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Header Banner -->
+    <header class="hero-banner">
+        <div class="hero-content">
+            <div class="hero-text">
+                <h2>AI-Powered Crop Leaf Health & Diagnosis</h2>
+                <p>Upload an image of an affected crop leaf to instantly detect plant diseases, measure severity, and receive expert preventative advisories in your local language.</p>
+            </div>
+            <div class="hero-badges">
+                <span class="tech-badge"><i class="fa-solid fa-brain"></i> TensorFlow Hub AI</span>
+                <span class="tech-badge"><i class="fa-solid fa-shield-virus"></i> Multi-Crop Diagnosis</span>
+                <span class="tech-badge"><i class="fa-solid fa-language"></i> EN / HI / MR</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Application Container -->
+    <main class="main-wrapper">
+        <div class="grid-dashboard">
+            
+            <!-- LEFT PANEL: Image Upload & Sample Selection -->
+            <section class="card">
+                <div class="card-header">
+                    <h2 class="card-title">
+                        <i class="fa-solid fa-cloud-arrow-up"></i> Upload Crop Leaf Image
+                    </h2>
+                    <span class="crop-tag">Module 1</span>
+                </div>
+                <div class="card-body">
+                    
+                    <!-- Drag & Drop Zone -->
+                    <div class="upload-dropzone" id="uploadDropzone">
+                        <input type="file" id="leafFileInput" class="hidden-file-input" accept="image/*">
+                        <div id="dropzoneText" class="dropzone-text">
+                            <i class="fa-solid fa-cloud-arrow-up dropzone-icon"></i>
+                            <h3>Drag & drop leaf photo here</h3>
+                            <p>or click to browse from device (JPG, PNG, WEBP)</p>
+                        </div>
+                        <div class="preview-container" id="previewContainer">
+                            <img id="previewImage" class="preview-image" alt="Uploaded Crop Leaf Preview">
+                            <button type="button" class="remove-img-btn" id="removeImgBtn" title="Remove image">
+                                <i class="fa-solid fa-xmark"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Quick Sample Selector for Instant Testing -->
+                    <div class="sample-chips-section">
+                        <div class="sample-chips-title">
+                            <i class="fa-solid fa-flask"></i> Quick Test Sample Leaves:
+                        </div>
+                        <div class="sample-chips-list">
+                            <button type="button" class="sample-chip" data-sample="tomato_blight">
+                                <i class="fa-solid fa-circle-dot" style="color: #e53935;"></i> Tomato Late Blight
+                            </button>
+                            <button type="button" class="sample-chip" data-sample="potato_early_blight">
+                                <i class="fa-solid fa-circle-dot" style="color: #fb8c00;"></i> Potato Early Blight
+                            </button>
+                            <button type="button" class="sample-chip" data-sample="cotton_curl">
+                                <i class="fa-solid fa-circle-dot" style="color: #fdd835;"></i> Cotton Leaf Curl
+                            </button>
+                            <button type="button" class="sample-chip" data-sample="rice_blast">
+                                <i class="fa-solid fa-circle-dot" style="color: #6d4c41;"></i> Rice Blast
+                            </button>
+                            <button type="button" class="sample-chip" data-sample="healthy">
+                                <i class="fa-solid fa-circle-dot" style="color: #43a047;"></i> Healthy Leaf
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- AI Analyze Trigger Button -->
+                    <button type="button" class="btn-primary" id="analyzeBtn" disabled>
+                        <i class="fa-solid fa-microscope"></i>
+                        <span>Analyze Leaf Disease</span>
+                    </button>
+
+                </div>
+            </section>
+
+            <!-- RIGHT PANEL: AI Diagnosis & Multi-Language Prevention Guide -->
+            <section class="card">
+                <div class="card-header">
+                    <h2 class="card-title">
+                        <i class="fa-solid fa-clipboard-check"></i> Diagnostic Report & Advisory
+                    </h2>
+                    <span class="crop-tag" id="resCropTag">Awaiting Input</span>
+                </div>
+                <div class="card-body">
+                    
+                    <!-- Placeholder state when no image analyzed -->
+                    <div class="results-placeholder" id="resultsPlaceholder">
+                        <i class="fa-solid fa-seedling"></i>
+                        <h3>Ready for Leaf Diagnosis</h3>
+                        <p>Upload a leaf image or click any sample crop on the left to view the AI prediction report and tailored prevention steps.</p>
+                    </div>
+
+                    <!-- Active Diagnostic Result Card -->
+                    <div class="results-active" id="resultsActive">
+                        
+                        <div class="disease-header-card">
+                            <div class="disease-status-row">
+                                <span class="severity-tag" id="resSeverityTag">High Severity</span>
+                                <span style="font-size: 0.82rem; color: var(--text-muted);">Pretrained TFHub Classifier</span>
+                            </div>
+                            <h3 class="disease-name-title" id="resDiseaseName">Tomato Late Blight (Phytophthora infestans)</h3>
+                            
+                            <!-- Confidence Meter -->
+                            <div class="confidence-meter-wrap">
+                                <div class="confidence-labels">
+                                    <span>AI Model Confidence</span>
+                                    <span id="resConfidenceText">91.2%</span>
+                                </div>
+                                <div class="confidence-bar-bg">
+                                    <div class="confidence-bar-fill" id="resConfidenceBar"></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Pathogen Cause -->
+                        <div class="cause-box">
+                            <h4><i class="fa-solid fa-circle-info"></i> Disease Cause & Spread:</h4>
+                            <p id="resCauseText">Fungal-like oomycete pathogen thriving in cool, humid, and wet weather conditions.</p>
+                        </div>
+
+                        <!-- Agricultural Prevention Steps -->
+                        <div class="prevention-section">
+                            <h4><i class="fa-solid fa-list-check"></i> Recommended Prevention & Treatment Guide:</h4>
+                            <ul class="prevention-list" id="resPreventionList">
+                                <!-- Populated dynamically by script.js -->
+                            </ul>
+                        </div>
+
+                    </div>
+
+                </div>
+            </section>
+
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div>
+                <strong>Agromitra</strong> — Smart Agricultural Web Application for Farmers
+            </div>
+            <div>
+                Final Year B.Tech / BE Computer Science Project &bull; Python Flask &bull; MySQL 8.0 &bull; TensorFlow AI
+            </div>
+        </div>
+    </footer>
+
+    <!-- Toast Notification Banner -->
+    <div id="alertToast" class="alert-toast"></div>
+
+    <!-- JavaScript Execution -->
+    <script src="/static/js/script.js"></script>
+</body>
+</html>

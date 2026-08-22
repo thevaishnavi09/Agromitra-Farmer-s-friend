@@ -1,0 +1,6 @@
+{
+  "name": "Agromitra",
+  "description": "Smart Agricultural Web Application for Farmers featuring AI Leaf Disease Detection, Multi-Language Translation, and Community Forum.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

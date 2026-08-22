@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agromitra Community Forum - Farmer Knowledge Sharing</title>
+    <meta name="description" content="Community Forum for farmers to discuss crop diseases, pest solutions, and farming experiences.">
+    
+    <!-- Font Awesome 6 for Agricultural & UI Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <!-- Custom Pure CSS3 Stylesheet -->
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+
+    <!-- Top Navigation Bar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="/" class="brand-logo">
+                <div class="brand-icon">
+                    <i class="fa-solid fa-leaf"></i>
+                </div>
+                <div class="brand-text">
+                    <h1>Agromitra</h1>
+                    <p>Smart Agriculture for Farmers</p>
+                </div>
+            </a>
+
+            <div class="nav-links">
+                <a href="/" class="nav-item">
+                    <i class="fa-solid fa-microscope"></i> Disease Detection
+                </a>
+                <a href="/forum" class="nav-item active">
+                    <i class="fa-solid fa-users"></i> Community Forum
+                </a>
+                
+                <!-- Multi-Language Translation Dropdown -->
+                <div class="lang-selector-wrap">
+                    <i class="fa-solid fa-language"></i>
+                    <select id="langSelect" class="lang-select" aria-label="Select Language">
+                        <option value="en">English</option>
+                        <option value="hi">हिन्दी (Hindi)</option>
+                        <option value="mr">मराठी (Marathi)</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Header Banner -->
+    <header class="hero-banner">
+        <div class="hero-content">
+            <div class="hero-text">
+                <h2>Farmer Community Discussion Forum</h2>
+                <p>Connect with fellow farmers, agronomists, and crop specialists. Ask questions, upload crop photos, and share organic and chemical remedy experiences.</p>
+            </div>
+            <div class="hero-badges">
+                <span class="tech-badge"><i class="fa-solid fa-database"></i> MySQL 8.0 Persistence</span>
+                <span class="tech-badge"><i class="fa-solid fa-bolt"></i> Real-Time AJAX Fetch</span>
+                <span class="tech-badge"><i class="fa-solid fa-camera"></i> Field Image Uploads</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Community Layout -->
+    <main class="main-wrapper">
+        <div class="forum-layout">
+            
+            <!-- LEFT COLUMN: Create New Post Form -->
+            <aside class="card" style="position: sticky; top: 80px;">
+                <div class="card-header">
+                    <h2 class="card-title">
+                        <i class="fa-solid fa-pen-to-square"></i> Share Crop Query
+                    </h2>
+                    <span class="crop-tag">Module 3</span>
+                </div>
+                <div class="card-body">
+                    <form id="createPostForm">
+                        
+                        <div class="form-group">
+                            <label class="form-label" for="farmerNameInput">
+                                <i class="fa-solid fa-user"></i> Farmer Name & Region:
+                            </label>
+                            <input type="text" id="farmerNameInput" class="form-control" placeholder="e.g. Ramesh Patil (Nashik)" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label" for="postCaptionInput">
+                                <i class="fa-solid fa-align-left"></i> Crop Issue / Experience Caption:
+                            </label>
+                            <textarea id="postCaptionInput" class="form-control" placeholder="Describe your crop condition, symptoms, or remedies tried..." required rows="4"></textarea>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label" for="postImageInput">
+                                <i class="fa-solid fa-image"></i> Attach Crop Photo (Optional):
+                            </label>
+                            <input type="file" id="postImageInput" class="form-control" accept="image/*">
+                        </div>
+
+                        <button type="submit" class="btn-primary">
+                            <i class="fa-solid fa-paper-plane"></i>
+                            <span>Publish Discussion</span>
+                        </button>
+                    </form>
+                </div>
+            </aside>
+
+            <!-- RIGHT COLUMN: Community Discussion Feed -->
+            <section>
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.25rem;">
+                    <h3 style="font-size: 1.25rem; color: var(--primary-dark); font-weight: 700;">
+                        <i class="fa-solid fa-comments"></i> Recent Farmer Discussions
+                    </h3>
+                    <button class="sample-chip" onclick="loadCommunityPosts()">
+                        <i class="fa-solid fa-rotate-right"></i> Refresh Feed
+                    </button>
+                </div>
+
+                <!-- Feed Container (Filled dynamically by script.js) -->
+                <div id="postsFeed">
+                    <div style="text-align: center; padding: 2rem; color: var(--text-muted);">
+                        <span class="spinner" style="border-top-color: var(--primary-main);"></span>
+                        <p style="margin-top: 0.5rem;">Loading farmer community discussions...</p>
+                    </div>
+                </div>
+            </section>
+
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div>
+                <strong>Agromitra</strong> — Smart Agricultural Web Application for Farmers
+            </div>
+            <div>
+                Module 3: Community Forum (MySQL 8.0 + Flask REST APIs + Fetch API)
+            </div>
+        </div>
+    </footer>
+
+    <!-- Toast Notification Banner -->
+    <div id="alertToast" class="alert-toast"></div>
+
+    <!-- JavaScript Execution -->
+    <script src="/static/js/script.js"></script>
+</body>
+</html>
